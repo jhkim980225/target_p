@@ -1,0 +1,218 @@
+---
+import { locales, localeToSlug, tools } from '../i18n/config';
+import type { Locale } from '../i18n/config';
+import { useT } from '../i18n/ui';
+import LangSwitcher from '../components/LangSwitcher.astro';
+
+interface Props { locale: Locale; pageSlug?: string; title: string; description: string; }
+const { locale, pageSlug = '', title, description } = Astro.props;
+const t = useT(locale);
+const site = (Astro.site?.toString() ?? 'https://calc-hub.example.com').replace(/\/$/, '');
+const urlFor = (loc: Locale) => `${site}/${localeToSlug[loc]}/${pageSlug ? pageSlug + '/' : ''}`;
+const canonical = urlFor(locale);
+const navHref = (slug: string) => `/${localeToSlug[locale]}/${slug ? slug + '/' : ''}`;
+
+// SEO: OG/Twitter/구조화 데이터
+const homeUrl = `${site}/${localeToSlug[locale]}/`;
+const ogLocaleMap: Record<Locale, string> = {
+  'en': 'en_US', 'es-MX': 'es_MX', 'es-ES': 'es_ES', 'ko': 'ko_KR', 'pt-BR': 'pt_BR',
+  'hi': 'hi_IN', 'id': 'id_ID', 'ja': 'ja_JP', 'de': 'de_DE', 'fr': 'fr_FR',
+};
+const isTool = tools.some((tt) => tt.slug === pageSlug);
+const ogImage = `${site}/og.svg`;
+const fullTitle = `${title} · ${t('brand')}`;
+const ld: any[] = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: t('brand'), url: homeUrl, inLanguage: locale },
+];
+if (isTool) {
+  ld.push({
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: title, url: canonical,
+    applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript', inLanguage: locale, description,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  });
+  ld.push({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t('nav.home'), item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: title, item: canonical },
+    ],
+  });
+}
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · {t('brand')}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#0d1726" />
+  <link rel="canonical" href={canonical} />
+  {locales.map((loc) => <link rel="alternate" hreflang={loc} href={urlFor(loc)} />)}
+  <link rel="alternate" hreflang="x-default" href={urlFor('en')} />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={t('brand')} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:locale" content={ogLocaleMap[locale]} />
+  {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={ogLocaleMap[l]} />)}
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <!-- 구조화 데이터 (JSON-LD) -->
+  {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+
+  <!-- AdSense 로더: 승인 후 client 교체 + 주석 해제
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"></div>
+
+  <header class="site">
+    <div class="wrap row">
+      <a class="brand" href={navHref('')}>📐 {t('brand')}</a>
+      <LangSwitcher locale={locale} pageSlug={pageSlug} />
+    </div>
+    <nav class="mainnav wrap">
+      <a href={navHref('')}>{t('nav.home')}</a>
+      {tools.map((tool) => <a href={navHref(tool.slug)}>{t('nav.' + tool.key)}</a>)}
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="disc">{t('footer.disclaimer')}</p>
+      <nav class="footnav">
+        <a href={navHref('about')}>{t('footer.about')}</a>
+        <a href={navHref('privacy')}>{t('footer.privacy')}</a>
+        <a href={navHref('terms')}>{t('footer.terms')}</a>
+        <a href={navHref('contact')}>{t('footer.contact')}</a>
+      </nav>
+      <p class="cr">© 2026 {t('brand')}. {t('footer.rights')}</p>
+    </div>
+  </footer>
+
+  <style is:global>
+    :root{
+      --accent1:#3b82f6; --accent2:#2563eb; --accent3:#60a5fa;
+      --ink:#eaf1fb; --mut:#9fb1cc; --line:rgba(255,255,255,.14);
+      --glass:rgba(255,255,255,.07); --glass-strong:rgba(255,255,255,.11);
+      --radius:18px; --blur:16px;
+    }
+    *{box-sizing:border-box}
+    html{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Malgun Gothic",sans-serif}
+    body{
+      margin:0; color:var(--ink); min-height:100vh; line-height:1.6;
+      background:
+        radial-gradient(1100px circle at 50% -12%, rgba(45,99,170,.20), transparent 60%),
+        #0d1726;
+      background-attachment:fixed;
+    }
+    /* 단색 블루 글로우 (그라데이션 최소화) */
+    .bg-blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+    .bg-blobs::before{content:"";position:absolute;width:48vmax;height:48vmax;border-radius:50%;
+      filter:blur(90px);opacity:.22;background:radial-gradient(circle,#2f6fd6,transparent 64%);top:-16vmax;right:-12vmax}
+
+    .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+    /* 글래스 헤더 (sticky) */
+    header.site{
+      position:sticky;top:0;z-index:20;padding:12px 0 0;
+      background:rgba(20,22,46,.45);
+      backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+      border-bottom:1px solid var(--line);
+    }
+    .brand{font-weight:800;font-size:18px;color:#fff;text-decoration:none;letter-spacing:.2px}
+    .mainnav{display:flex;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:12px}
+    .mainnav a{font-size:13.5px;color:var(--mut);text-decoration:none;transition:color .15s}
+    .mainnav a:hover{color:#fff}
+
+    main.wrap{padding:26px 16px 8px}
+    h1{font-size:27px;margin:0 0 6px;letter-spacing:-.3px}
+    h2{margin:8px 0}
+    .lead{color:var(--mut);margin:0 0 18px}
+
+    /* 글래스 카드 */
+    .card{
+      background:var(--glass);
+      backdrop-filter:blur(var(--blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--blur)) saturate(150%);
+      border:1px solid var(--line);border-radius:var(--radius);
+      box-shadow:0 8px 32px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12);
+      padding:18px;margin:14px 0;
+    }
+    label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+    input,select{
+      width:100%;padding:11px 12px;font-size:16px;color:#fff;
+      background:rgba(255,255,255,.10);
+      border:1px solid var(--line);border-radius:12px;outline:none;
+      transition:border-color .15s, box-shadow .15s;
+    }
+    input::placeholder{color:rgba(255,255,255,.45)}
+    input:focus,select:focus{border-color:var(--accent1);box-shadow:0 0 0 3px rgba(124,131,255,.25)}
+    select option{color:#15182c}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+    button{appearance:none;border:0;border-radius:12px;padding:11px 16px;font-size:15px;font-weight:600;cursor:pointer;color:#fff}
+    .primary{background:var(--accent1);box-shadow:0 6px 18px rgba(59,130,246,.35)}
+    .ghost{background:var(--glass-strong);color:var(--ink);border:1px solid var(--line)}
+    .btns{display:flex;gap:8px;margin-top:14px}
+
+    /* 세그먼트 토글 */
+    .seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+    .seg button{background:rgba(255,255,255,.08);color:#dfe3f2;font-weight:500;font-size:13px;padding:8px 12px;border:1px solid var(--line)}
+    .seg button.on{background:var(--accent1);color:#fff;border-color:transparent;box-shadow:0 5px 14px rgba(59,130,246,.32)}
+
+    /* 결과 (강조 글래스) */
+    .result{
+      margin-top:14px;padding:16px;border-radius:14px;font-size:15px;color:#fff;
+      background:rgba(59,130,246,.15);
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      border:1px solid rgba(120,170,255,.30);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+    }
+    .result b{font-size:22px}
+
+    .note{font-size:13px;color:var(--mut);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
+
+    /* 도구 그리드 (글래스 타일) */
+    .toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+    .toolgrid a{
+      display:block;padding:16px;text-decoration:none;color:var(--ink);border-radius:16px;
+      background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      border:1px solid var(--line);box-shadow:0 6px 22px rgba(0,0,0,.22);
+      transition:transform .15s, border-color .15s, background .15s;
+    }
+    .toolgrid a:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.35);background:var(--glass-strong)}
+    .toolgrid b{display:block;margin-bottom:4px;color:#fff}
+    .toolgrid span{font-size:13px;color:var(--mut)}
+
+    a{color:#8fb6ff}
+
+    .site-footer{margin-top:34px;padding:20px 0;color:var(--mut);font-size:13px;
+      background:rgba(15,17,36,.40);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+    .footnav{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}
+    .footnav a{color:var(--mut);text-decoration:none}
+    .footnav a:hover{color:#fff}
+    .disc{margin:0}
+
+    @media(max-width:520px){.grid2{grid-template-columns:1fr}.toolgrid{grid-template-columns:1fr}}
+  </style>
+</body>
+</html>

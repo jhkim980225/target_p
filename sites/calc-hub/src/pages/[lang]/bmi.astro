@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { langStaticPaths } from '../../i18n/config';
+import { useT } from '../../i18n/ui';
+export const getStaticPaths = langStaticPaths;
+const { locale } = Astro.props;
+const t = useT(locale);
+const i = {
+  cat: { under: t('bmi.cat.under'), normal: t('bmi.cat.normal'), over: t('bmi.cat.over'), obese: t('bmi.cat.obese') },
+  metric: t('bmi.metric'), imperial: t('bmi.imperial'),
+};
+---
+<Base locale={locale} pageSlug="bmi" title={t('bmi.h1')} description={t('bmi.desc')}>
+  <h1>{t('bmi.h1')}</h1>
+  <p class="lead">{t('bmi.desc')}</p>
+  <AdSlot locale={locale} height={90} />
+
+  <div class="card" id="bmi">
+    <label>{t('bmi.units')}</label>
+    <div class="seg">
+      <button type="button" data-u="m" class="on">{t('bmi.metric')}</button>
+      <button type="button" data-u="i">{t('bmi.imperial')}</button>
+    </div>
+    <div class="grid2">
+      <div><label>{t('bmi.height')} <span class="u" id="uh">cm</span></label><input id="h" type="number" inputmode="decimal" /></div>
+      <div><label>{t('bmi.weight')} <span class="u" id="uw">kg</span></label><input id="w" type="number" inputmode="decimal" /></div>
+    </div>
+    <div class="result" id="out">—</div>
+  </div>
+
+  <AdSlot locale={locale} height={250} />
+
+  <script is:inline define:vars={{ locale, i }}>
+    const root = document.getElementById('bmi');
+    const h = document.getElementById('h'), w = document.getElementById('w'), out = document.getElementById('out');
+    const uh = document.getElementById('uh'), uw = document.getElementById('uw');
+    const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+    let unit = 'm';
+    function setUnit(u) {
+      unit = u;
+      root.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x.dataset.u === u));
+      uh.textContent = u === 'm' ? 'cm' : 'in'; uw.textContent = u === 'm' ? 'kg' : 'lb';
+      calc();
+    }
+    function calc() {
+      const H = parseFloat(h.value), W = parseFloat(w.value);
+      if (isNaN(H) || isNaN(W) || H <= 0) { out.textContent = '—'; return; }
+      const bmi = unit === 'm' ? W / Math.pow(H / 100, 2) : 703 * W / (H * H);
+      const cat = bmi < 18.5 ? i.cat.under : bmi < 25 ? i.cat.normal : bmi < 30 ? i.cat.over : i.cat.obese;
+      out.innerHTML = `BMI = <b>${nf.format(bmi)}</b> · ${cat}`;
+    }
+    root.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setUnit(b.dataset.u)));
+    [h, w].forEach((el) => el.addEventListener('input', calc));
+    setUnit('m');
+  </script>
+  <style>.u{color:var(--mut);font-weight:400}</style>
+</Base>

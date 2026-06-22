@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { langStaticPaths } from '../../i18n/config';
+import { useT } from '../../i18n/ui';
+export const getStaticPaths = langStaticPaths;
+const { locale } = Astro.props;
+const t = useT(locale);
+// 재료별 밀도(g/ml)
+const ingredients = [
+  { val: 'water', name: t('ing.water'), d: 1.0 },
+  { val: 'milk', name: t('ing.milk'), d: 1.03 },
+  { val: 'flour', name: t('ing.flour'), d: 0.53 },
+  { val: 'sugar', name: t('ing.sugar'), d: 0.85 },
+  { val: 'butter', name: t('ing.butter'), d: 0.911 },
+];
+// 단위 라벨(로케일별)
+const cupLabels: Record<string, Record<string, string>> = {
+  en: { cup: 'cup', tbsp: 'tbsp', tsp: 'tsp', ml: 'ml', g: 'g', oz: 'oz' },
+  es: { cup: 'taza', tbsp: 'cda', tsp: 'cdta', ml: 'ml', g: 'g', oz: 'oz' },
+  ko: { cup: '컵', tbsp: '큰술', tsp: '작은술', ml: 'ml', g: 'g', oz: 'oz' },
+  ja: { cup: 'カップ', tbsp: '大さじ', tsp: '小さじ', ml: 'ml', g: 'g', oz: 'oz' },
+  'pt-BR': { cup: 'xícara', tbsp: 'csp', tsp: 'cdc', ml: 'ml', g: 'g', oz: 'oz' },
+  de: { cup: 'Tasse', tbsp: 'EL', tsp: 'TL', ml: 'ml', g: 'g', oz: 'oz' },
+  fr: { cup: 'tasse', tbsp: 'c. à s.', tsp: 'c. à c.', ml: 'ml', g: 'g', oz: 'oz' },
+};
+const lk = locale.startsWith('es') ? 'es' : (cupLabels[locale] ? locale : 'en');
+const unitLabels = cupLabels[lk];
+---
+<Base locale={locale} pageSlug="cooking" title={t('cook.h1')} description={t('cook.desc')}>
+  <h1>{t('cook.h1')}</h1>
+  <p class="lead">{t('cook.desc')}</p>
+  <AdSlot locale={locale} height={90} />
+
+  <div class="card" id="cook">
+    <label>{t('cook.ingredient')}</label>
+    <select id="ing">
+      {ingredients.map((g) => <option value={g.val} data-d={g.d}>{g.name}</option>)}
+    </select>
+    <label>{t('cook.amount')}</label>
+    <input id="val" type="number" inputmode="decimal" value="1" />
+    <div class="grid2">
+      <div><label>{t('conv.from')}</label><select id="from"></select></div>
+      <div><label>{t('conv.to')}</label><select id="to"></select></div>
+    </div>
+    <div class="result" id="out">—</div>
+  </div>
+
+  <AdSlot locale={locale} height={250} />
+
+  <script is:inline define:vars={{ locale, unitLabels }}>
+    // 부피(ml 기준) / 무게(g 기준)
+    const VOL = { cup: 240, tbsp: 15, tsp: 5, ml: 1 };
+    const WT = { g: 1, oz: 28.3495 };
+    const ing = document.getElementById('ing'), val = document.getElementById('val');
+    const from = document.getElementById('from'), to = document.getElementById('to'), out = document.getElementById('out');
+    const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+    const keys = [...Object.keys(VOL), ...Object.keys(WT)];
+    function fillSel(sel, def) {
+      sel.innerHTML = keys.map((k) => `<option value="${k}">${unitLabels[k]}</option>`).join('');
+      sel.value = def;
+    }
+    function density() { return parseFloat(ing.selectedOptions[0].dataset.d); }
+    function toGrams(u, x) { return u in VOL ? x * VOL[u] * density() : x * WT[u]; }
+    function fromGrams(u, g) { return u in VOL ? g / density() / VOL[u] : g / WT[u]; }
+    function calc() {
+      const x = parseFloat(val.value);
+      if (isNaN(x)) { out.textContent = '—'; return; }
+      const r = fromGrams(to.value, toGrams(from.value, x));
+      out.innerHTML = `${nf.format(x)} ${unitLabels[from.value]} = <b>${nf.format(r)} ${unitLabels[to.value]}</b>`;
+    }
+    fillSel(from, 'cup'); fillSel(to, 'g');
+    [ing, val, from, to].forEach((el) => el.addEventListener('input', calc));
+    calc();
+  </script>
+</Base>

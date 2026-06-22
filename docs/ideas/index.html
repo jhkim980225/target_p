@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>target_p · 사이트 아이디어 100</title>
+<style>
+  :root{--bg:#0f1115;--card:#181b22;--card2:#1f232c;--line:#2a2f3a;--txt:#e7eaf0;
+    --muted:#9aa3b2;--accent:#5b9dff;--good:#3ecf8e;--warn:#f5b54a;--bad:#f06b6b;--chip:#252b36}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;line-height:1.55}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+  header{padding:28px 0 18px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#161a21,#0f1115)}
+  h1{margin:0 0 6px;font-size:24px}
+  .sub{color:var(--muted);font-size:13.5px}
+  .goal{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+  .goal div{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12.5px}
+  .goal b{color:var(--accent)}
+  .controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+  .filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .filters button{background:var(--chip);color:var(--txt);border:1px solid var(--line);
+    padding:6px 12px;border-radius:18px;cursor:pointer;font-size:12.5px}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  #q{background:var(--card);border:1px solid var(--line);color:var(--txt);
+    padding:7px 12px;border-radius:18px;font-size:13px;min-width:200px;margin-left:auto}
+  .count{color:var(--muted);font-size:12px;margin:10px 0 6px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  thead th{background:#20252f;color:var(--muted);font-weight:600;padding:9px 8px;
+    text-align:center;position:sticky;top:64px;cursor:pointer;white-space:nowrap;border-bottom:1px solid var(--line)}
+  thead th:hover{color:var(--txt)}
+  th.l,td.l{text-align:left}
+  tbody td{padding:8px;text-align:center;border-bottom:1px solid var(--line)}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:#1c2330}
+  tbody tr:hover .arrow{color:var(--accent)}
+  .arrow{color:var(--line);font-weight:700}
+  .num{color:var(--muted);font-size:12px}
+  .name{font-weight:600}
+  .badge{font-size:10.5px;padding:2px 7px;border-radius:10px;white-space:nowrap}
+  .b-calc{background:#15324a;color:#7cc4ff}.b-conv{background:#13402c;color:#5be0a0}
+  .b-tool{background:#2e2350;color:#b69cff}.b-content{background:#3a2d12;color:#f5c970}
+  .b-kcontent{background:#3a1530;color:#ff8fc4}
+  .donerow .name s{color:var(--muted)}
+  .donerow{background:#10261b}
+  .donebadge{font-size:10px;background:#13402c;color:#5be0a0;padding:2px 7px;border-radius:9px;margin-left:6px;white-space:nowrap}
+  .projbadge{font-size:10px;background:#1d2740;color:#9fc1ff;padding:2px 7px;border-radius:9px;margin-left:4px;white-space:nowrap;border:1px solid #2e3d5e}
+  .w-badge{font-size:10.5px;padding:2px 8px;border-radius:10px}
+  .w1{background:#13402c;color:#5be0a0}.w2{background:#2a3344;color:#9fc1ff}.w3{background:#3a2238;color:#e89ad9}
+  .hi{color:var(--good);font-weight:700}.mid{color:var(--warn);font-weight:600}.lo{color:var(--bad)}
+  .memo{color:var(--muted);font-size:12px;text-align:left;max-width:260px}
+  section{padding:22px 0}
+  h2{font-size:18px;margin:0 0 12px;border-left:3px solid var(--accent);padding-left:10px}
+  .reco{background:#152033;border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;font-size:13.5px}
+  .reco b{color:var(--accent)}
+  .legend{color:var(--muted);font-size:12px;margin-top:8px}
+  footer{color:var(--muted);font-size:11.5px;padding:22px 0;text-align:center;border-top:1px solid var(--line);margin-top:20px}
+  a{color:var(--accent)}
+  .catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .catcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .catcard h3{margin:0 0 10px;font-size:16px}
+  .catcard .cn{color:var(--muted);font-size:12px;font-weight:400}
+  .krow{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;border-bottom:1px solid var(--line)}
+  .krow span{color:var(--muted)}
+  .catcard p{font-size:12.5px;color:#c7cdd8;margin:10px 0 8px}
+  .rep{font-size:12px;color:var(--muted);background:var(--card2);border-radius:7px;padding:6px 9px;margin-bottom:8px}
+  .use{font-size:12.5px;background:#152033;border-radius:7px;padding:8px 10px}
+  .use b{color:var(--accent)}
+  .sh3{font-size:14px;margin:16px 0 8px;color:var(--txt)}
+  .qlist{font-size:12.5px;color:#c7cdd8;margin:0;padding-left:22px}
+  .qlist li{padding:2px 0}
+  .srctbl{font-size:12.5px}
+  .srctbl td,.srctbl th{padding:8px 10px}
+  .srctbl .l{text-align:left}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>🌐 target_p · 사이트 아이디어 100</h1>
+  <div class="sub">AdSense 수익형 다국어 사이트 포트폴리오 · 🇵🇭 필리핀 · 🇲🇽 멕시코 · 🇪🇸 스페인 · 🇺🇸 미국</div>
+  <div class="goal">
+    <div>🎯 <b>사이트당 $1/day</b> · 합계 ~$30/day</div>
+    <div>📈 <b>200~500 PV/day</b> 면 달성</div>
+    <div>🧱 <b>1코드베이스 + i18n</b></div>
+    <div>⚠️ <b>scaled content abuse 회피</b></div>
+  </div>
+  <div style="margin-top:12px;font-size:12.5px;color:var(--muted)">
+    🇰🇷 <b style="color:#ff8fc4">K-콘텐츠(한류) 35개</b> 포함 · 필터에서 <b style="color:#ff8fc4">🇰🇷 K-콘텐츠</b> 선택 — 타겟 시장 한류 수요 거대(🇵🇭 호감도 88.9% 1위·🌎 중남미 K-pop 38.1%·한국어 호감 75.4%, 모두 MCST 공식)
+  </div>
+  <div style="margin-top:10px">
+    <a href="sources.html" style="display:inline-block;background:#16202c;color:#5b9dff;border:1px solid #294056;
+       border-radius:9px;padding:8px 15px;text-decoration:none;font-size:13px;font-weight:600">
+       🔎 근거 검증 페이지 (수치·1차 출처·신뢰도) →</a>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="controls">
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">전체 135</button>
+      <button data-f="calc">🧮 계산기</button>
+      <button data-f="conv">🔄 변환기</button>
+      <button data-f="tool">🛠 웹툴</button>
+      <button data-f="content">📝 콘텐츠</button>
+      <button data-f="kcontent">🇰🇷 K-콘텐츠</button>
+      <button data-f="done">✅ 구현됨</button>
+      <span style="width:14px"></span>
+      <button data-f="w1">🟢 1차</button>
+      <button data-f="w2">🔵 2차</button>
+      <button data-f="w3">🟣 3차</button>
+      <input id="q" placeholder="🔎 검색 (예: 세금, BMI, pdf)">
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <table>
+    <thead><tr>
+      <th data-k="n">#</th>
+      <th class="l" data-k="t">아이디어</th>
+      <th data-k="c">분류</th>
+      <th data-k="traf">유입</th>
+      <th data-k="rpm">RPM</th>
+      <th data-k="comp">경쟁</th>
+      <th data-k="ml">다국어</th>
+      <th data-k="risk">정책</th>
+      <th data-k="w">웨이브</th>
+      <th class="l">메모 / 특화</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <div class="legend">💡 <b style="color:var(--accent)">행을 클릭하면 상세 페이지</b>(설명·장단점·특화·시장 코멘트·키워드·근거 출처)로 이동 · 정렬: 헤더 클릭(다시 클릭=역순) · 유입/RPM/다국어 높을수록 🟢 · 경쟁/정책리스크 낮을수록 🟢 · 수치는 추정치 · <b style="color:#9fc1ff">📦 = 구현된 프로젝트</b>(같은 📦끼리는 한 사이트에 몰아서 구현)</div>
+
+  <section>
+    <h2>✅ 권고 — 1차 웨이브</h2>
+    <div class="reco">
+      <b>🟢 1차(검증용): 계산기/변환기 템플릿 1개로 양산 — #6 실수령액·#36 퍼센트·#45 단위환산허브·#56 요리계량·#8 팁·#61 사이즈변환</b><br>
+      모두 같은 <b>계산기 프레임워크 + i18n</b>을 공유 → 개발 한 번으로 여러 사이트 양산하며 "사이트 공장" 검증.
+      텍스트 적어 현지화 비용 최소, 실제 기능이라 정책 안전. 특히 #6(국가별 세금)은 로케일마다 진짜 고유 콘텐츠.<br>
+      → 색인·트래픽·수익 데이터 확인 후 🔵 2차(건강·날짜·웹툴) → 🟣 3차(금융 고RPM·YMYL 콘텐츠)로 확장.<br>
+      <span style="color:var(--warn)">⚠️ 🟣 3차(보험·신용카드·이민 등)는 RPM 최상이지만 경쟁·E-E-A-T·정책리스크 높음 → 사이트가 신뢰 쌓은 뒤 진입.</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>🗂 분류별 정리</h2>
+    <div class="catgrid">
+      <div class="catcard" style="border-top:3px solid #7cc4ff">
+        <h3>🧮 계산기 <span class="cn">~47개</span></h3>
+        <div class="krow"><span>유입</span><b class="hi">최상</b></div>
+        <div class="krow"><span>RPM</span><b class="mid">중 (금융계는 상~최상)</b></div>
+        <div class="krow"><span>다국어 적합</span><b class="hi">상 (숫자 위주)</b></div>
+        <div class="krow"><span>정책 리스크</span><b class="hi">낮음 (의료·금융만 주의)</b></div>
+        <p>단일 페이지로 수백만 트래픽 가능(퍼센트 160만). 체류시간 길어 품질신호 좋음. 실제 기능이라 scaled-content 정책에 방어적.</p>
+        <div class="rep">대표: 퍼센트·BMI·실수령액·복리·모기지</div>
+        <div class="use">👉 <b>포트폴리오 코어. 1차 웨이브를 여기서 시작.</b></div>
+      </div>
+      <div class="catcard" style="border-top:3px solid #5be0a0">
+        <h3>🔄 변환기 <span class="cn">~15개</span></h3>
+        <div class="krow"><span>유입</span><b class="hi">상 (에버그린)</b></div>
+        <div class="krow"><span>RPM</span><b class="lo">하~중 (자동차 인접만 상)</b></div>
+        <div class="krow"><span>다국어 적합</span><b class="hi">최상 (거의 숫자)</b></div>
+        <div class="krow"><span>정책 리스크</span><b class="hi">가장 낮음</b></div>
+        <p>제작이 가장 단순하고 현지화 비용 거의 0. 검색 수요 크고 안정적. 계산기와 동일 템플릿으로 양산 가능.</p>
+        <div class="rep">대표: 온도·요리계량·사이즈·단위환산허브</div>
+        <div class="use">👉 <b>1차 웨이브 + 계산기와 한 템플릿으로 동시 양산.</b></div>
+      </div>
+      <div class="catcard" style="border-top:3px solid #b69cff">
+        <h3>🛠 웹툴 <span class="cn">~19개</span></h3>
+        <div class="krow"><span>유입</span><b class="hi">상~최상 (이미지·PDF)</b></div>
+        <div class="krow"><span>RPM</span><b class="mid">중 (개발자·B2B는 상)</b></div>
+        <div class="krow"><span>다국어 적합</span><b class="hi">상 (UI 위주)</b></div>
+        <div class="krow"><span>정책 리스크</span><b class="mid">낮음 (URL단축·썸네일만 주의)</b></div>
+        <p>생성기·변환기·체커. 이미지/PDF는 검색 최상위지만 강자(iLovePDF 등) 존재. client-side 처리로 서버비 절감 가능.</p>
+        <div class="rep">대표: 이미지압축·QR·JSON포맷터·이력서</div>
+        <div class="use">👉 <b>2차. 저경쟁·고RPM 틈새(JSON·메타·인보이스) 우선.</b></div>
+      </div>
+      <div class="catcard" style="border-top:3px solid #f5c970">
+        <h3>📝 콘텐츠 <span class="cn">~14개</span></h3>
+        <div class="krow"><span>유입</span><b class="mid">상 (텍스트 중심)</b></div>
+        <div class="krow"><span>RPM</span><b class="hi">상~최상 (보험·신용카드 CPC $15~45)</b></div>
+        <div class="krow"><span>다국어 적합</span><b class="lo">중~하 (transcreation 필요)</b></div>
+        <div class="krow"><span>정책 리스크</span><b class="lo">높음 (YMYL E-E-A-T)</b></div>
+        <p>RPM 잠재력 최상이나 경쟁·현지화 비용·정책 부담 큼. es-MX/es-ES 분리 필수. 보험·이민·의료·재무는 신뢰 자산 필요.</p>
+        <div class="rep">대표: 영어학습·송금가이드·보험가이드</div>
+        <div class="use">👉 <b>3차(사이트 신뢰 후). 단 영어학습·송금은 시장 직결로 2차 가능.</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔎 검색 근거 &amp; 출처</h2>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 12px">
+      ※ 멀티에이전트 리서치(deep-research)는 서버 과부하(429/529)로 실패하여, <b>직접 WebSearch 9회 + 핵심 페이지 fetch</b>로 수집했습니다.
+      아래 수치는 2차 출처(SEO 블로그·집계) 기반 <b>추정치</b>이며, 1차 도구(Google Keyword Planner·Ubersuggest)로 키워드별 실검증을 권장합니다.
+    </p>
+
+    <h3 class="sh3">실행한 검색 쿼리 (9건)</h3>
+    <ol class="qlist">
+      <li>AdSense RPM by country 2025 — Philippines / Mexico / Spain / US</li>
+      <li>Google scaled content abuse · site reputation abuse policy 2024–2025</li>
+      <li>best high-CPC AdSense niches 2025</li>
+      <li>profitable calculator &amp; converter tool website ideas (high traffic)</li>
+      <li>high search volume content niches — Mexico / Philippines (evergreen)</li>
+      <li>list of online calculator tools ideas (website examples)</li>
+      <li>profitable micro niche website ideas 2025 (low competition)</li>
+      <li>free online tools website ideas (converter / generator / checker)</li>
+      <li>highest paying AdSense niche keywords 2025 (insurance / finance / tech / health)</li>
+    </ol>
+
+    <h3 class="sh3">출처별 가져온 정보</h3>
+    <div style="overflow-x:auto">
+    <table class="srctbl">
+      <thead><tr><th class="l">출처</th><th class="l">가져온 핵심 정보</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><a href="https://ahrefs.com/blog/website-calculators/" target="_blank">Ahrefs — Website Calculators</a></td>
+            <td class="l">계산기 organic 트래픽(2024-12-30): 퍼센트 160만·SIP(Groww) 350만·Bankrate 모기지 140만·SmartAsset 급여 69만·NerdWallet 복리 28.9만</td></tr>
+        <tr><td class="l"><a href="https://newormedia.com/blog/top-10-best-adsense-niches-and-keywords-for-publishers-in-2025/" target="_blank">Newor Media</a></td>
+            <td class="l">2025 고RPM 니치·키워드: 보험 CPC $19.87·月 398K 검색, 금융/테크/헬스 CPC 범위</td></tr>
+        <tr><td class="l"><a href="https://www.adpushup.com/blog/best-adsense-niches/" target="_blank">AdPushup</a> · <a href="https://www.publift.com/blog/best-adsense-niches" target="_blank">Publift</a></td>
+            <td class="l">베스트 AdSense 니치, BMI 키워드 月 180만 검색, 카테고리별 RPM</td></tr>
+        <tr><td class="l"><a href="https://worldpopulationreview.com/country-rankings/adsense-cpc-rates-by-country" target="_blank">WorldPopulationReview</a> · <a href="https://partnerkin.com/en/blog/articles/adsense_rpm_rates_by_country" target="_blank">Partnerkin</a></td>
+            <td class="l">국가별 CPC/RPM: 미국 CPC ~$0.61, 스페인 ~$0.19, 일반 사이트 RPM $0.25~$3</td></tr>
+        <tr><td class="l"><a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank">Google Search Central — Spam Policies</a></td>
+            <td class="l">scaled content abuse / site reputation abuse 공식 정의(랭킹 강등~검색 제외)</td></tr>
+        <tr><td class="l"><a href="https://www.breaklineagency.com/guide-to-googles-scaled-content-abuse/" target="_blank">Breakline</a> · <a href="https://searchxpro.com/how-google-detects-content-spam-in-2025/" target="_blank">SearchX</a></td>
+            <td class="l">2024.3~2025.2 단속 내용: AI 대량생성·MFA·parasite SEO 제재, 탐지 강화</td></tr>
+        <tr><td class="l"><a href="https://thenicheguru.com/niche-investigation/best-adsense-niches/" target="_blank">TheNicheGuru — 100 AdSense Niches</a></td>
+            <td class="l">트래픽형 AdSense 니치 100선(아이디어 다양화 근거)</td></tr>
+        <tr><td class="l"><a href="https://serpzilla.com/blog/micro-niche-blog-ideas/" target="_blank">Serpzilla</a> · <a href="https://mycalcul.com/blog/best-calculator-websites-2025" target="_blank">MyCalcul</a></td>
+            <td class="l">마이크로 니치 블로그 아이디어, 200+ 계산기 사이트 유형</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="color:var(--muted);font-size:12px;margin-top:10px">
+      신뢰도: Ahrefs·Google 공식 문서·원보고서 = <span class="hi">높음</span> · 언론·SEO 집계 = <span class="mid">중간(자가추정 포함)</span> · 단일 블로그·미공개 추정 = <span class="lo">낮음</span>.
+      금액·검색량은 변동성이 크므로 출시 전 키워드별 재검증 필요.
+      <br><b>→ 모든 핵심 수치의 정확값·1차 출처·날짜·신뢰도와 교정 내역은 <a href="sources.html">🔎 근거 검증 페이지</a>에 정리.</b>
+    </p>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  생성 2026-06-22 · 근거: Ahrefs(퍼센트 160만·SIP 350만 등, '24-12-30), Newor/AdPushup/Publift(니치 RPM·CPC),
+  Google Search spam policies, MCST·Duolingo·IMARC·Parrot(한류) · 유입·RPM은 추정치 · <a href="sources.html">🔎 근거 검증</a>
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+const D=window.IDEAS.map(o=>[o.id,o.t,o.cat,o.traf,o.rpm,o.comp,o.ml,o.risk,o.w,o.memo,o.done?1:0,o.proj||'']);
+const SC={"최상":4,"상":3,"중":2,"하":1};
+const RISK={"낮음":3,"중":2,"높음":1};
+const CATL={calc:["🧮 계산기","b-calc"],conv:["🔄 변환기","b-conv"],tool:["🛠 웹툴","b-tool"],content:["📝 콘텐츠","b-content"],kcontent:["🇰🇷 K-콘텐츠","b-kcontent"]};
+const tb=document.getElementById('tb'),cnt=document.getElementById('count');
+let curF="all",curQ="",sortK="n",sortDir=1;
+// column color semantics: higher-better vs lower-better
+function cls(col,v){
+  if(col==="comp"){return SC[v]>=3?"lo":(SC[v]===2?"mid":"hi");} // 경쟁 낮을수록 good
+  if(col==="risk"){return v==="낮음"?"hi":(v==="중"?"mid":"lo");}
+  return SC[v]>=3?"hi":(SC[v]===2?"mid":"lo"); // 유입/rpm/ml 높을수록 good
+}
+function row(d){
+  const[n,t,c,traf,rpm,comp,ml,risk,w,memo,done,proj]=d;
+  const nameCell=done?`<s>${t}</s> <span class="donebadge">✅ 구현됨</span> <span class="projbadge">📦 ${proj||'?'}</span>`:`${t} <span class="arrow">›</span>`;
+  return `<tr class="${done?'donerow':''}" onclick="location.href='detail.html?id=${n}'" title="클릭 → 상세 보기">
+   <td class="num">${n}</td>
+   <td class="l name">${nameCell}</td>
+   <td><span class="badge ${CATL[c][1]}">${CATL[c][0]}</span></td>
+   <td class="${cls('traf',traf)}">${traf}</td>
+   <td class="${cls('rpm',rpm)}">${rpm}</td>
+   <td class="${cls('comp',comp)}">${comp}</td>
+   <td class="${cls('ml',ml)}">${ml}</td>
+   <td class="${cls('risk',risk)}">${risk}</td>
+   <td><span class="w-badge ${w}">${w==='w1'?'🟢 1차':w==='w2'?'🔵 2차':'🟣 3차'}</span></td>
+   <td class="memo">${memo}</td></tr>`;
+}
+function val(d,k){const i={n:0,t:1,c:2,traf:3,rpm:4,comp:5,ml:6,risk:7,w:8}[k];
+  const v=d[i];
+  if(["traf","rpm","comp","ml"].includes(k))return SC[v];
+  if(k==="risk")return RISK[v];
+  if(k==="w")return +v.slice(1);
+  return v;}
+function render(){
+  let rows=D.filter(d=>{
+    const okF=curF==="all"||d[2]===curF||d[8]===curF||(curF==="done"&&d[10]);
+    const okQ=!curQ||d[1].toLowerCase().includes(curQ)||d[9].toLowerCase().includes(curQ);
+    return okF&&okQ;});
+  rows.sort((a,b)=>{let x=val(a,sortK),y=val(b,sortK);
+    if(typeof x==="string")return x.localeCompare(y)*sortDir;
+    return (x-y)*sortDir;});
+  tb.innerHTML=rows.map(row).join('');
+  cnt.textContent=`표시 ${rows.length}개 / 전체 135개`;
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  [...document.querySelectorAll('#filters button')].forEach(b=>b.classList.remove('on'));
+  e.target.classList.add('on');curF=e.target.dataset.f;render();});
+document.getElementById('q').addEventListener('input',e=>{curQ=e.target.value.toLowerCase().trim();render();});
+document.querySelectorAll('thead th').forEach(th=>{if(th.dataset.k)th.addEventListener('click',()=>{
+  if(sortK===th.dataset.k)sortDir*=-1;else{sortK=th.dataset.k;sortDir=th.dataset.k==="n"?1:-1;}
+  render();});});
+render();
+</script>
+</body>
+</html>

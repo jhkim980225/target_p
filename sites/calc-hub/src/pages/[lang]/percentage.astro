@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { langStaticPaths } from '../../i18n/config';
+import { useT } from '../../i18n/ui';
+export const getStaticPaths = langStaticPaths;
+const { locale } = Astro.props;
+const t = useT(locale);
+const i = {
+  percent: t('pct.percent'), value: t('pct.value'), from: t('pct.from'), to: t('pct.to'),
+};
+---
+<Base locale={locale} pageSlug="percentage" title={t('pct.h1')} description={t('pct.desc')}>
+  <h1>{t('pct.h1')}</h1>
+  <p class="lead">{t('pct.desc')}</p>
+  <AdSlot locale={locale} height={90} />
+
+  <div class="card" id="pct">
+    <div class="seg">
+      <button type="button" data-mode="1" class="on">{t('pct.mode1')}</button>
+      <button type="button" data-mode="2">{t('pct.mode2')}</button>
+      <button type="button" data-mode="3">{t('pct.mode3')}</button>
+    </div>
+    <div class="grid2">
+      <div><label id="lblA">{t('pct.percent')}</label><input id="a" type="number" inputmode="decimal" /></div>
+      <div><label id="lblB">{t('pct.value')}</label><input id="b" type="number" inputmode="decimal" /></div>
+    </div>
+    <div class="result" id="out">—</div>
+  </div>
+
+  <AdSlot locale={locale} height={250} />
+
+  <script is:inline define:vars={{ locale, i }}>
+    const root = document.getElementById('pct');
+    const a = document.getElementById('a'), b = document.getElementById('b');
+    const out = document.getElementById('out'), lblA = document.getElementById('lblA'), lblB = document.getElementById('lblB');
+    const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+    const L = { '1': [i.percent, i.value], '2': [i.value, i.value], '3': [i.from, i.to] };
+    let mode = '1';
+    function setMode(m) {
+      mode = m;
+      root.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x.dataset.mode === m));
+      lblA.textContent = L[m][0]; lblB.textContent = L[m][1];
+      calc();
+    }
+    function calc() {
+      const x = parseFloat(a.value), y = parseFloat(b.value);
+      if (isNaN(x) || isNaN(y)) { out.textContent = '—'; return; }
+      if (mode === '1') out.innerHTML = `${nf.format(x)}% × ${nf.format(y)} = <b>${nf.format(x / 100 * y)}</b>`;
+      else if (mode === '2') out.innerHTML = `${nf.format(x)} / ${nf.format(y)} = <b>${nf.format(y === 0 ? 0 : x / y * 100)}%</b>`;
+      else { const r = x === 0 ? 0 : (y - x) / x * 100; out.innerHTML = `<b>${r >= 0 ? '+' : ''}${nf.format(r)}%</b>`; }
+    }
+    root.querySelectorAll('.seg button').forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
+    [a, b].forEach((el) => el.addEventListener('input', calc));
+    setMode('1');
+  </script>
+</Base>

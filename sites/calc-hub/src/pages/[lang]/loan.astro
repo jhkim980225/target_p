@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { langStaticPaths, currencyOf } from '../../i18n/config';
+import { useT } from '../../i18n/ui';
+export const getStaticPaths = langStaticPaths;
+const { locale } = Astro.props;
+const t = useT(locale);
+const currency = currencyOf[locale];
+const i = { monthly: t('loan.monthly'), interest: t('loan.interest'), total: t('loan.total') };
+---
+<Base locale={locale} pageSlug="loan" title={t('loan.h1')} description={t('loan.desc')}>
+  <h1>{t('loan.h1')}</h1>
+  <p class="lead">{t('loan.desc')}</p>
+  <AdSlot locale={locale} height={90} />
+
+  <div class="card" id="loan">
+    <label>{t('loan.amount')}</label>
+    <input id="amt" type="number" inputmode="decimal" value="10000" />
+    <div class="grid2">
+      <div><label>{t('loan.rate')}</label><input id="rate" type="number" inputmode="decimal" value="6" /></div>
+      <div><label>{t('loan.term')}</label><input id="yrs" type="number" inputmode="decimal" value="5" /></div>
+    </div>
+    <div class="result" id="out">—</div>
+  </div>
+
+  <AdSlot locale={locale} height={250} />
+
+  <script is:inline define:vars={{ locale, currency, i }}>
+    const amt = document.getElementById('amt'), rate = document.getElementById('rate'), yrs = document.getElementById('yrs');
+    const out = document.getElementById('out');
+    const cf = new Intl.NumberFormat(locale, { style: 'currency', currency });
+    function calc() {
+      const P = parseFloat(amt.value), R = parseFloat(rate.value), Y = parseFloat(yrs.value);
+      if (isNaN(P) || isNaN(R) || isNaN(Y) || Y <= 0) { out.textContent = '—'; return; }
+      const n = Y * 12, r = R / 100 / 12;
+      const monthly = r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+      const totalPaid = monthly * n, interest = totalPaid - P;
+      out.innerHTML =
+        `${i.monthly}: <b>${cf.format(monthly)}</b><br>` +
+        `${i.interest}: <b>${cf.format(interest)}</b><br>` +
+        `${i.total}: <b>${cf.format(totalPaid)}</b>`;
+    }
+    [amt, rate, yrs].forEach((el) => el.addEventListener('input', calc));
+    calc();
+  </script>
+</Base>

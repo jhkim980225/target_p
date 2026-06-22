@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { langStaticPaths, currencyOf } from '../../i18n/config';
+import { useT } from '../../i18n/ui';
+export const getStaticPaths = langStaticPaths;
+const { locale } = Astro.props;
+const t = useT(locale);
+const currency = currencyOf[locale];
+const i = {
+  tip: t('tip.tip_amount'), total: t('tip.total'), per: t('tip.per_person'),
+};
+---
+<Base locale={locale} pageSlug="tip" title={t('tip.h1')} description={t('tip.desc')}>
+  <h1>{t('tip.h1')}</h1>
+  <p class="lead">{t('tip.desc')}</p>
+  <AdSlot locale={locale} height={90} />
+
+  <div class="card" id="tip">
+    <label>{t('tip.bill')}</label>
+    <input id="bill" type="number" inputmode="decimal" value="100" />
+    <div class="grid2">
+      <div><label>{t('tip.tip_pct')}</label><input id="pct" type="number" inputmode="decimal" value="15" /></div>
+      <div><label>{t('tip.people')}</label><input id="ppl" type="number" inputmode="numeric" value="1" min="1" /></div>
+    </div>
+    <div class="result" id="out">—</div>
+    <p class="note">{t('tip.note')}</p>
+  </div>
+
+  <AdSlot locale={locale} height={250} />
+
+  <script is:inline define:vars={{ locale, currency, i }}>
+    const bill = document.getElementById('bill'), pct = document.getElementById('pct'), ppl = document.getElementById('ppl');
+    const out = document.getElementById('out');
+    const cf = new Intl.NumberFormat(locale, { style: 'currency', currency });
+    function calc() {
+      const b = parseFloat(bill.value), p = parseFloat(pct.value), n = Math.max(1, parseInt(ppl.value) || 1);
+      if (isNaN(b) || isNaN(p)) { out.textContent = '—'; return; }
+      const tipAmt = b * p / 100, total = b + tipAmt;
+      out.innerHTML =
+        `${i.tip}: <b>${cf.format(tipAmt)}</b><br>` +
+        `${i.total}: <b>${cf.format(total)}</b><br>` +
+        `${i.per}: <b>${cf.format(total / n)}</b>`;
+    }
+    [bill, pct, ppl].forEach((el) => el.addEventListener('input', calc));
+    calc();
+  </script>
+</Base>

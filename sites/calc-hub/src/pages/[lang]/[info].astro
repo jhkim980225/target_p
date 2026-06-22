@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { locales, localeToSlug } from '../../i18n/config';
+import { infoPages } from '../../i18n/pages';
+
+export function getStaticPaths() {
+  const out = [];
+  for (const loc of locales) {
+    for (const slug of Object.keys(infoPages)) {
+      out.push({ params: { lang: localeToSlug[loc], info: slug }, props: { locale: loc, slug } });
+    }
+  }
+  return out;
+}
+const { locale, slug } = Astro.props;
+const page = infoPages[slug][locale];
+---
+<Base locale={locale} pageSlug={slug} title={page.title} description={page.title}>
+  <h1>{page.title}</h1>
+  <div set:html={page.html}></div>
+</Base>

@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { langStaticPaths, currencyOf } from '../../i18n/config';
+import { useT } from '../../i18n/ui';
+export const getStaticPaths = langStaticPaths;
+const { locale } = Astro.props;
+const t = useT(locale);
+const currency = currencyOf[locale];
+const i = { final: t('disc.final'), save: t('disc.save') };
+---
+<Base locale={locale} pageSlug="discount" title={t('disc.h1')} description={t('disc.desc')}>
+  <h1>{t('disc.h1')}</h1>
+  <p class="lead">{t('disc.desc')}</p>
+  <AdSlot locale={locale} height={90} />
+
+  <div class="card" id="disc">
+    <div class="grid2">
+      <div><label>{t('disc.original')}</label><input id="orig" type="number" inputmode="decimal" value="100" /></div>
+      <div><label>{t('disc.pct')}</label><input id="pct" type="number" inputmode="decimal" value="20" /></div>
+    </div>
+    <div class="result" id="out">—</div>
+  </div>
+
+  <AdSlot locale={locale} height={250} />
+
+  <script is:inline define:vars={{ locale, currency, i }}>
+    const orig = document.getElementById('orig'), pct = document.getElementById('pct'), out = document.getElementById('out');
+    const cf = new Intl.NumberFormat(locale, { style: 'currency', currency });
+    function calc() {
+      const o = parseFloat(orig.value), p = parseFloat(pct.value);
+      if (isNaN(o) || isNaN(p)) { out.textContent = '—'; return; }
+      const save = o * p / 100, final = o - save;
+      out.innerHTML = `${i.final}: <b>${cf.format(final)}</b><br>${i.save}: <b>${cf.format(save)}</b>`;
+    }
+    [orig, pct].forEach((el) => el.addEventListener('input', calc));
+    calc();
+  </script>
+</Base>

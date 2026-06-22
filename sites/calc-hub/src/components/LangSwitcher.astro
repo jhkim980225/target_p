@@ -1,0 +1,24 @@
+---
+import { locales, localeToSlug } from '../i18n/config';
+import type { Locale } from '../i18n/config';
+interface Props { locale: Locale; pageSlug?: string; }
+const { locale, pageSlug = '' } = Astro.props;
+const labels: Record<Locale, string> = {
+  'en': 'EN', 'es-MX': 'ES‑MX', 'es-ES': 'ES‑ES', 'ko': '한국어', 'pt-BR': 'PT‑BR',
+  'hi': 'हिन्दी', 'id': 'ID', 'ja': '日本語', 'de': 'DE', 'fr': 'FR',
+};
+const href = (loc: Locale) => `/${localeToSlug[loc]}/${pageSlug ? pageSlug + '/' : ''}`;
+---
+<nav class="langsw" aria-label="Language">
+  {locales.map((loc) => (
+    <a href={href(loc)} class={loc === locale ? 'on' : ''} hreflang={loc} lang={loc}>{labels[loc]}</a>
+  ))}
+</nav>
+<style>
+  .langsw{display:flex;gap:4px}
+  .langsw a{font-size:12px;padding:5px 9px;border-radius:9px;text-decoration:none;
+    color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.06);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .langsw a:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+  .langsw a.on{background:#3b82f6;border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(59,130,246,.4)}
+</style>

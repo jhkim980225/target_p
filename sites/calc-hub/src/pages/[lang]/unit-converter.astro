@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { langStaticPaths } from '../../i18n/config';
+import { useT } from '../../i18n/ui';
+export const getStaticPaths = langStaticPaths;
+const { locale } = Astro.props;
+const t = useT(locale);
+const i = { length: t('conv.length'), weight: t('conv.weight'), temp: t('conv.temp') };
+---
+<Base locale={locale} pageSlug="unit-converter" title={t('conv.h1')} description={t('conv.desc')}>
+  <h1>{t('conv.h1')}</h1>
+  <p class="lead">{t('conv.desc')}</p>
+  <AdSlot locale={locale} height={90} />
+
+  <div class="card" id="conv">
+    <label>{t('conv.category')}</label>
+    <select id="cat">
+      <option value="length">{t('conv.length')}</option>
+      <option value="weight">{t('conv.weight')}</option>
+      <option value="temp">{t('conv.temp')}</option>
+    </select>
+    <div class="grid2">
+      <div><label>{t('conv.from')}</label><select id="from"></select></div>
+      <div><label>{t('conv.to')}</label><select id="to"></select></div>
+    </div>
+    <label>{t('conv.value')}</label>
+    <input id="val" type="number" inputmode="decimal" value="1" />
+    <div class="result" id="out">—</div>
+  </div>
+
+  <AdSlot locale={locale} height={250} />
+
+  <script is:inline define:vars={{ locale }}>
+    // 단위 정의 — 길이/무게는 기준값 배수, 온도는 특수 변환
+    const UNITS = {
+      length: { m: 1, km: 1000, cm: 0.01, mm: 0.001, mi: 1609.344, yd: 0.9144, ft: 0.3048, in: 0.0254 },
+      weight: { kg: 1, g: 0.001, mg: 0.000001, lb: 0.45359237, oz: 0.028349523125 },
+      temp: { '°C': 'C', '°F': 'F', K: 'K' },
+    };
+    const cat = document.getElementById('cat'), from = document.getElementById('from'), to = document.getElementById('to');
+    const val = document.getElementById('val'), out = document.getElementById('out');
+    const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 4 });
+    function fill() {
+      const keys = Object.keys(UNITS[cat.value]);
+      [from, to].forEach((sel) => { sel.innerHTML = keys.map((k) => `<option value="${k}">${k}</option>`).join(''); });
+      to.selectedIndex = Math.min(1, keys.length - 1);
+      calc();
+    }
+    function toBase(c, u, x) { return c === 'temp' ? tempToC(u, x) : x * UNITS[c][u]; }
+    function fromBase(c, u, x) { return c === 'temp' ? cToTemp(u, x) : x / UNITS[c][u]; }
+    function tempToC(u, x) { const k = UNITS.temp[u]; return k === 'C' ? x : k === 'F' ? (x - 32) * 5 / 9 : x - 273.15; }
+    function cToTemp(u, c) { const k = UNITS.temp[u]; return k === 'C' ? c : k === 'F' ? c * 9 / 5 + 32 : c + 273.15; }
+    function calc() {
+      const x = parseFloat(val.value);
+      if (isNaN(x)) { out.textContent = '—'; return; }
+      const base = toBase(cat.value, from.value, x);
+      const r = fromBase(cat.value, to.value, base);
+      out.innerHTML = `${nf.format(x)} ${from.value} = <b>${nf.format(r)} ${to.value}</b>`;
+    }
+    cat.addEventListener('change', fill);
+    [from, to, val].forEach((el) => el.addEventListener('input', calc));
+    fill();
+  </script>
+</Base>

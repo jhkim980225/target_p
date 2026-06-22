@@ -1,0 +1,21 @@
+---
+import { useT } from '../i18n/ui';
+import type { Locale } from '../i18n/config';
+interface Props { locale: Locale; slot?: string; height?: number; }
+const { locale, slot = '', height = 100 } = Astro.props;
+const t = useT(locale);
+const PUB_ID = 'ca-pub-XXXXXXXXXXXXXXXX'; // AdSense 승인 후 교체
+---
+<div class="adslot" style={`min-height:${height}px`} aria-hidden="true">
+  <span class="ad-label">{t('ad.label')}</span>
+  <!-- 승인 후 Base.astro의 로더 주석 해제 + 아래 ins 활성화 -->
+  <ins class="adsbygoogle" data-ad-client={PUB_ID} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<style>
+  .adslot{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.20);
+    border-radius:14px;margin:18px 0;color:rgba(255,255,255,.45);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .ad-label{text-transform:uppercase;letter-spacing:.6px;font-size:10px}
+  .adslot ins{display:block;width:100%}
+</style>

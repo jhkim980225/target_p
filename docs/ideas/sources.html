@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔎 근거 검증 · target_p</title>
+<style>
+  :root{--bg:#0f1115;--card:#181b22;--card2:#1f232c;--line:#2a2f3a;--txt:#e7eaf0;
+    --muted:#9aa3b2;--accent:#5b9dff;--good:#3ecf8e;--warn:#f5b54a;--bad:#f06b6b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;line-height:1.55}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px 60px}
+  header{padding:26px 0 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#161a21,#0f1115)}
+  .back{color:var(--accent);text-decoration:none;font-size:13px}.back:hover{text-decoration:underline}
+  h1{margin:8px 0 6px;font-size:24px}
+  .sub{color:var(--muted);font-size:13.5px}
+  .method{background:#16202c;border:1px solid #294056;border-radius:9px;padding:12px 14px;margin-top:14px;font-size:12.5px;color:#cfe0ee}
+  h2{font-size:17px;margin:26px 0 10px;border-left:3px solid var(--accent);padding-left:10px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px}
+  th{background:#20252f;color:var(--muted);font-weight:600;padding:8px;text-align:left;border-bottom:1px solid var(--line);font-size:11.5px}
+  td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:hover{background:#161a21}
+  .claim{font-weight:600;color:#fff}
+  .fig{color:#cfe0ee}
+  .conf{font-size:10.5px;padding:2px 8px;border-radius:9px;white-space:nowrap;font-weight:700}
+  .c-hi{background:#13402c;color:#5be0a0}
+  .c-mid{background:#3a2d12;color:#f5c970}
+  .c-lo{background:#3a1f1f;color:#f0a0a0}
+  a{color:var(--accent)}
+  .src{font-size:11.5px}
+  .corr{background:#2a1320;border:1px solid #5a2540;border-radius:9px;padding:12px 14px;margin:16px 0;font-size:12.5px;color:#f0c8da}
+  .corr b{color:#ff9ec4}
+  .legend{color:var(--muted);font-size:12px;margin-top:6px}
+  footer{color:var(--muted);font-size:11.5px;padding:22px 0;text-align:center;border-top:1px solid var(--line);margin-top:24px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" href="index.html">← 아이디어 보드</a>
+  <h1>🔎 근거 검증 (Evidence Log)</h1>
+  <div class="sub">아이디어 보드의 핵심 수치를 1차/권위 출처로 교차검증 · 정확 수치·발행처·날짜·신뢰도 명시</div>
+  <div class="method">
+    <b>검증 방법</b>: deep-research 멀티에이전트가 서버 과부하(429/529)로 실패 → <b>WebSearch 15회 + 권위 페이지 직접 fetch 9건</b>으로 수집하고,
+    초기 검색 요약에 섞인 오류를 1차 출처(MCST 공식 보도자료·Duolingo/IMARC 원보고서·Ahrefs·Google 문서)로 재확인·교정했습니다.
+    <b>신뢰도</b>: <span class="conf c-hi">높음</span> 공식기관·원보고서·Ahrefs/Google 문서 · <span class="conf c-mid">중간</span> 언론·업계 집계 · <span class="conf c-lo">낮음</span> 단일 블로그·미공개 추정.
+  </div>
+</div></header>
+
+<div class="wrap">
+
+  <div style="background:#10261b;border:1px solid #1d5a3a;border-radius:10px;padding:14px 16px;margin:16px 0">
+    <h2 style="border-left-color:#3ecf8e;margin-top:0">✅ 구현됨 (Implemented)</h2>
+    <p style="color:#9aa3b2;font-size:12.5px;margin:0 0 10px">
+      통합 계산기 허브 <code>sites/calc-hub</code> (Astro + i18n) 로 구현. 계산기 8종 + 정보 4종, 3개 로케일(en/es-MX/es-ES) × hreflang + SEO(사이트맵·OG·JSON-LD), 빌드 40페이지 성공.
+      아이디어 보드에서는 해당 항목에 <s>취소선</s>·✅구현됨 배지로 표시.
+    </p>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th style="width:34%">아이디어</th><th>구현 위치 (URL)</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><td class="claim">#36 퍼센트 계산기</td><td class="src"><code>/[lang]/percentage/</code></td><td class="src">3개 모드(X%·비율·증감)</td></tr>
+        <tr><td class="claim">#8 팁 계산기</td><td class="src"><code>/[lang]/tip/</code></td><td class="src">통화 로케일(USD/MXN/EUR), 팁문화 문구 현지화</td></tr>
+        <tr><td class="claim">#37 할인 계산기</td><td class="src"><code>/[lang]/discount/</code></td><td class="src">최종가·절약액</td></tr>
+        <tr><td class="claim">#45 단위 환산 허브</td><td class="src"><code>/[lang]/unit-converter/</code></td><td class="src">길이·무게·온도 (#53·#54·#55 포함)</td></tr>
+        <tr><td class="claim">#21 BMI 계산기</td><td class="src"><code>/[lang]/bmi/</code></td><td class="src">미터/임페리얼 토글, 체중분류 (estatura/altura 현지화)</td></tr>
+        <tr><td class="claim">#46 나이·날짜 계산기</td><td class="src"><code>/[lang]/age/</code></td><td class="src">정확 나이(년·월·일)+총일수 (#47 날짜차이 포함)</td></tr>
+        <tr><td class="claim">#56 요리 계량 변환</td><td class="src"><code>/[lang]/cooking/</code></td><td class="src">재료별 밀도, cup/g/oz/cda (convertidor/conversor 현지화)</td></tr>
+        <tr><td class="claim">#2 대출 상환 계산기</td><td class="src"><code>/[lang]/loan/</code></td><td class="src">월상환·총이자·통화 로케일 (monto/importe·pago/cuota 현지화)</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="color:#9aa3b2;font-size:12px;margin:10px 0 0">
+      번역 검증: convertidor(MX)↔conversor(ES), monto(MX)↔importe(ES), en línea(MX)↔online(ES) 등 es-MX/es-ES 차이 반영 확인.
+      AdSense 게시자 ID·법무 페이지는 배포 전 마무리 필요(현재 플레이스홀더).
+    </p>
+  </div>
+
+  <div class="corr">
+    ⚠️ <b>초기 자료에서 발견·수정한 오류 (정직하게 공개)</b>
+    <ul style="margin:8px 0 0;padding-left:18px">
+      <li>듀오링고 한국어 학습자 <b>"17.4M" → 실제 약 550만</b> (17.4M은 2차 출처의 오기)</li>
+      <li>Ahrefs 글의 계산기 트래픽에 <b>OmniCalculator 700만·InchCalculator 450만은 없음</b> (다른 출처 혼입) → 실제 수치로 교체</li>
+      <li>K-beauty <b>"북미 점유 34.4%"는 IMARC 수치가 아님</b> → IMARC 원문은 아태>35%·미국=북미 75.5%</li>
+      <li>Netflix 한국 콘텐츠 <b>"4.1B 시간" → 실제 H2'24 77억 시간</b> (Apr'25–Mar'26 121억)</li>
+      <li>멕시코 K-드라마 <b>"+30%/년"은 단일 블로그뿐 → 보류(낮음)</b></li>
+    </ul>
+  </div>
+
+  <h2>🇰🇷 한류(K-콘텐츠) 시장</h2>
+  <table>
+    <thead><tr><th style="width:30%">주장 / 정확 수치</th><th style="width:34%">출처 (발행처·날짜)</th><th>신뢰도</th></tr></thead>
+    <tbody>
+      <tr><td class="claim">K-pop 미디어 점유 — 중남미 38.1%로 최고 (북미 32.3·아시아 31.8·유럽 24.5). BLACKPINK 14.2%·BTS 7.3%</td>
+          <td class="src">MCST·KOCIS 한류 보고서, 미디어·SNS 약 150만건/30개국, Oct'24–Sep'25 — <a href="https://www.koreatimes.co.kr/lifestyle/trends/20260225/k-pop-remains-top-driver-of-global-korean-wave-govt-report" target="_blank">Korea Times</a></td>
+          <td><span class="conf c-hi">높음</span></td></tr>
+      <tr><td class="claim">Netflix 한국 콘텐츠 H2'24 <span class="fig">77억 시간</span>(전체 ~8%, 美 다음 2위) · Apr'25–Mar'26 <span class="fig">121억 시간</span> · 한국어+스페인어=비영어 시청 16%</td>
+          <td class="src">Ampere / Omdia 분석, 2025-04 — <a href="https://deadline.com/2025/04/south-korea-content-second-us-squid-game-netflix-viewership-ampere-report-1236367710/" target="_blank">Deadline</a>, <a href="https://omdia.tech.informa.com/pr/2024/oct/omdia-korean-and-spanish-content-dominate-netflixs-non-english-viewing-capturing-16-percent-of-global-viewing" target="_blank">Omdia</a></td>
+          <td><span class="conf c-hi">높음</span></td></tr>
+      <tr><td class="claim">미국 외국어 TV 수요 <span class="fig">12.8%→17%</span> (Q1'22–Q3'24), K-드라마=한국 콘텐츠 수요의 ~2/3, 한국어·스페인어 최상위 외국어</td>
+          <td class="src">Parrot Analytics, 2024-10-20 — <a href="https://www.parrotanalytics.com/insights/k-dramas-and-spanish-soaps-lead-the-rise-of-foreign-language-content-in-the-us/" target="_blank">Parrot Analytics</a></td>
+          <td><span class="conf c-hi">높음</span></td></tr>
+      <tr><td class="claim">한국어 = Duolingo 글로벌 <span class="fig">6위</span>(이탈리아 추월) · 약 <span class="fig">550만</span> 학습자 · 멕시코·스페인 등 7개국에서 2위 성장 언어</td>
+          <td class="src">2025 Duolingo Language Report, 2025-12-01 (데이터 Oct'24–Sep'25) — <a href="https://blog.duolingo.com/2025-duolingo-language-report/" target="_blank">Duolingo</a></td>
+          <td><span class="conf c-hi">높음</span></td></tr>
+      <tr><td class="claim">K-beauty 시장 <span class="fig">$16,006.8M(2025) → $34,415.7M(2034)</span>, CAGR 8.61%. 아태 >35% 우세, 미국=북미의 75.5%</td>
+          <td class="src">IMARC Group, base year 2025 — <a href="https://www.imarcgroup.com/k-beauty-products-market" target="_blank">IMARC</a></td>
+          <td><span class="conf c-hi">높음</span></td></tr>
+      <tr><td class="claim">북미는 K-food 관심이 K-pop보다 높음(보도 26.7%), kimchi 소셜 언급 최다</td>
+          <td class="src">Korea Herald / KFoodList (언론·집계) — <a href="https://www.koreaherald.com/article/10428329" target="_blank">Korea Herald</a></td>
+          <td><span class="conf c-mid">중간</span></td></tr>
+      <tr><td class="claim">필리핀 한류 호감도 <span class="fig">88.9%</span> (28개국 1위; 인니 86.5·인도 84.5·태국 82.7). 전체 호감 70.3%, 구매의향 58.9%(+8.2%p)</td>
+          <td class="src">MCST·KOFICE 「2024 해외한류실태조사」 26,400명/28개국, '24.11.29–12.27, 2025-04-08 발표 — <a href="https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=511" target="_blank">MCST 공식</a> · <a href="https://www.koreaherald.com/article/10459701" target="_blank">Korea Herald</a></td>
+          <td><span class="conf c-hi">높음</span></td></tr>
+      <tr><td class="claim">한류 인기 분야 순위: 한식 <span class="fig">53.7%</span>·음악 51.2%·뷰티 50.8%·드라마 49%. ("Korea" 연상: K-pop 17.8%·한식 11.8%). BTS 24.6%·오징어게임 9.7%</td>
+          <td class="src">MCST·KOFICE 「2024 해외한류실태조사」 — <a href="https://www.mcst.go.kr/english/policy/pressView.jsp?pSeq=511" target="_blank">MCST 공식</a></td>
+          <td><span class="conf c-hi">높음</span></td></tr>
+      <tr><td class="claim">해외 한국어 호감도 <span class="fig">75.4%</span> (신규 항목) — 한국어 학습 니치 수요 뒷받침</td>
+          <td class="src">MCST·KOFICE 「2024 해외한류실태조사」 — <a href="https://www.koreaherald.com/article/10459701" target="_blank">Korea Herald</a></td>
+          <td><span class="conf c-hi">높음</span></td></tr>
+      <tr><td class="claim">멕시코 K-pop 팬클럽 70+ / 약 3만명</td>
+          <td class="src"><a href="https://en.wikipedia.org/wiki/K-pop_in_Latin_America" target="_blank">Wikipedia</a></td>
+          <td><span class="conf c-lo">낮음</span></td></tr>
+      <tr><td class="claim">멕시코 K-드라마 관심 21%(중남미 상위; 에콰도르 28·페루 27), 중남미 전체 17%로 APAC 외 2위 권역. <span style="color:var(--muted)">(※"+30%/년"은 단일 블로그뿐—채택 안 함)</span></td>
+          <td class="src">Parrot Analytics(LatAm) — <a href="https://www.parrotanalytics.com/insights/mexico/" target="_blank">Parrot Analytics</a></td>
+          <td><span class="conf c-mid">중간</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>💰 AdSense 수익 / 트래픽</h2>
+  <table>
+    <thead><tr><th style="width:30%">주장 / 정확 수치</th><th style="width:34%">출처 (발행처·날짜)</th><th>신뢰도</th></tr></thead>
+    <tbody>
+      <tr><td class="claim">계산기 페이지 organic 트래픽: 퍼센트 <span class="fig">160만</span>·SIP(Groww) 350만·Bankrate 모기지 140만·SmartAsset 급여 69만·NerdWallet 복리 28.9만</td>
+          <td class="src">Ahrefs, 2024-12-30 — <a href="https://ahrefs.com/blog/website-calculators/" target="_blank">Ahrefs</a></td>
+          <td><span class="conf c-hi">높음</span></td></tr>
+      <tr><td class="claim">OmniCalculator 트래픽의 54.6%가 Google organic (대형 organic 의존 사이트)</td>
+          <td class="src">SimilarWeb/Semrush (정확 월방문자수는 인터페이스 뒤) — <a href="https://www.similarweb.com/website/omnicalculator.com/" target="_blank">SimilarWeb</a></td>
+          <td><span class="conf c-mid">중간</span></td></tr>
+      <tr><td class="claim">고RPM 니치: 보험 CPC $15~45(美), 일부 키워드 $60+, 크립토 $100+</td>
+          <td class="src">Newor Media / AdPushup / Publift (SEO 업계 집계·자체추정) — <a href="https://newormedia.com/blog/top-10-best-adsense-niches-and-keywords-for-publishers-in-2025/" target="_blank">Newor</a></td>
+          <td><span class="conf c-mid">중간</span></td></tr>
+      <tr><td class="claim">BMI 키워드 月 180만 검색</td>
+          <td class="src">AdPushup — <a href="https://www.adpushup.com/blog/best-adsense-niches/" target="_blank">AdPushup</a></td>
+          <td><span class="conf c-mid">중간</span></td></tr>
+      <tr><td class="claim">국가별 AdSense CPC ≈ 미국 $0.61·스페인 $0.19, 일반 RPM $0.25~3</td>
+          <td class="src">WorldPopulationReview/Partnerkin 집계. <b>Google 미공개 → 모두 추정치</b></td>
+          <td><span class="conf c-lo">낮음</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>🛡 Google 정책 (사이트 양산 핵심 제약)</h2>
+  <table>
+    <thead><tr><th style="width:30%">주장 / 정확 정의</th><th style="width:34%">출처</th><th>신뢰도</th></tr></thead>
+    <tbody>
+      <tr><td class="claim">Scaled content abuse: "검색 순위 조작 목적의 대량·비독창·무가치 페이지(생성형 AI로 만든 것 포함)" → 순위 강등 또는 색인 제외</td>
+          <td class="src">Google Search 공식 spam policies (원문 인용 확인) — <a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank">Google for Developers</a></td>
+          <td><span class="conf c-hi">높음</span></td></tr>
+      <tr><td class="claim">Site reputation abuse: 호스트의 기존 평판을 악용한 third-party 콘텐츠 → 수동 조치(순위 강등/제거)</td>
+          <td class="src">Google Search 공식 spam policies — <a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank">Google for Developers</a></td>
+          <td><span class="conf c-hi">높음</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="legend">
+    ※ MCST·KOFICE는 두 가지 산출물이 있고 지표가 다릅니다: <b>(a) 해외한류실태조사</b>(인식 설문, 26,400명 — 필리핀 88.9%·한식 53.7%·BTS 24.6%) vs <b>(b) 미디어 분석 보고서</b>(150만건 미디어/SNS — 중남미 38.1%·BLACKPINK 14.2% 보도점유). 본 페이지는 둘을 구분해 인용했습니다.<br>
+    ※ "높음"도 시장 수치는 시점·방법론에 따라 변동합니다. 사이트 출시 전 <b>Google Keyword Planner·Ahrefs/Semrush로 키워드별 실검증</b>을 반드시 거치세요.
+    AdSense 국가별 RPM은 Google이 공식 수치를 제공하지 않아 본질적으로 추정입니다.
+  </div>
+</div>
+
+<footer><div class="wrap">
+  근거 검증 2026-06-22 · <a href="index.html">← 아이디어 보드</a> · 각 아이디어의 개별 근거는 상세 페이지 하단 "근거/출처" 참조
+</div></footer>
+</body>
+</html>

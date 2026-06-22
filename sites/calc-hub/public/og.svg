@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="0%" r="90%">
+      <stop offset="0%" stop-color="#1c3a66"/>
+      <stop offset="100%" stop-color="#0d1726"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <circle cx="980" cy="120" r="320" fill="#2f6fd6" opacity="0.18"/>
+  <g transform="translate(90,205)">
+    <rect width="220" height="270" rx="28" fill="#3b82f6" fill-opacity="0.16" stroke="#3b82f6" stroke-width="3"/>
+    <rect x="34" y="34" width="152" height="50" rx="12" fill="#60a5fa"/>
+    <g fill="#bcd3ff">
+      <circle cx="64" cy="140" r="14"/><circle cx="110" cy="140" r="14"/><circle cx="156" cy="140" r="14"/>
+      <circle cx="64" cy="186" r="14"/><circle cx="110" cy="186" r="14"/>
+    </g>
+    <rect x="142" y="172" width="44" height="56" rx="14" fill="#3b82f6"/>
+  </g>
+  <text x="370" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="84" font-weight="800" fill="#ffffff">Calcora</text>
+  <text x="372" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="40" fill="#9fb1cc">Free online calculators</text>
+  <text x="372" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#7f93b3">Percentage · Tip · Discount · Unit converter</text>
+</svg>

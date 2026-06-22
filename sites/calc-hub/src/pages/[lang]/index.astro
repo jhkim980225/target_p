@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { langStaticPaths, tools, localeToSlug } from '../../i18n/config';
+import { useT } from '../../i18n/ui';
+export const getStaticPaths = langStaticPaths;
+const { locale } = Astro.props;
+const t = useT(locale);
+const href = (slug: string) => `/${localeToSlug[locale]}/${slug}/`;
+const descKey: Record<string, string> = {
+  percentage: 'pct.desc', tip: 'tip.desc', discount: 'disc.desc', converter: 'conv.desc',
+  bmi: 'bmi.desc', age: 'age.desc', cooking: 'cook.desc', loan: 'loan.desc',
+};
+---
+<Base locale={locale} pageSlug="" title={t('home.h1')} description={t('home.intro')}>
+  <h1>{t('home.h1')}</h1>
+  <p class="lead">{t('home.intro')}</p>
+  <AdSlot locale={locale} height={90} />
+  <h2 style="font-size:16px;margin:8px 0">{t('home.all_tools')}</h2>
+  <div class="toolgrid">
+    {tools.map((tool) => (
+      <a href={href(tool.slug)}>
+        <b>{t('nav.' + tool.key)}</b>
+        <span>{t(descKey[tool.key])}</span>
+      </a>
+    ))}
+  </div>
+  <AdSlot locale={locale} height={250} />
+</Base>

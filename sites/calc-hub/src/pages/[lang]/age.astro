@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { langStaticPaths } from '../../i18n/config';
+import { useT } from '../../i18n/ui';
+export const getStaticPaths = langStaticPaths;
+const { locale } = Astro.props;
+const t = useT(locale);
+const i = { years: t('age.years'), months: t('age.months'), days: t('age.days'), total: t('age.totaldays') };
+---
+<Base locale={locale} pageSlug="age" title={t('age.h1')} description={t('age.desc')}>
+  <h1>{t('age.h1')}</h1>
+  <p class="lead">{t('age.desc')}</p>
+  <AdSlot locale={locale} height={90} />
+
+  <div class="card" id="age">
+    <div class="grid2">
+      <div><label>{t('age.birth')}</label><input id="b" type="date" /></div>
+      <div><label>{t('age.asof')}</label><input id="t" type="date" /></div>
+    </div>
+    <div class="result" id="out">—</div>
+  </div>
+
+  <AdSlot locale={locale} height={250} />
+
+  <script is:inline define:vars={{ locale, i }}>
+    const b = document.getElementById('b'), tgt = document.getElementById('t'), out = document.getElementById('out');
+    const nf = new Intl.NumberFormat(locale);
+    // 기본 '기준일' = 오늘
+    const today = new Date();
+    tgt.value = today.toISOString().slice(0, 10);
+    function calc() {
+      if (!b.value || !tgt.value) { out.textContent = '—'; return; }
+      let d1 = new Date(b.value), d2 = new Date(tgt.value);
+      if (d2 < d1) { out.textContent = '—'; return; }
+      let y = d2.getFullYear() - d1.getFullYear();
+      let m = d2.getMonth() - d1.getMonth();
+      let dd = d2.getDate() - d1.getDate();
+      if (dd < 0) { m--; dd += new Date(d2.getFullYear(), d2.getMonth(), 0).getDate(); }
+      if (m < 0) { y--; m += 12; }
+      const totalDays = Math.floor((d2 - d1) / 86400000);
+      out.innerHTML = `<b>${nf.format(y)}</b> ${i.years} · <b>${nf.format(m)}</b> ${i.months} · <b>${nf.format(dd)}</b> ${i.days}<br>${i.total}: <b>${nf.format(totalDays)}</b>`;
+    }
+    [b, tgt].forEach((el) => el.addEventListener('input', calc));
+    calc();
+  </script>
+</Base>

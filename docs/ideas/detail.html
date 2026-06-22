@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아이디어 상세 · target_p</title>
+<style>
+  :root{--bg:#0f1115;--card:#181b22;--card2:#1f232c;--line:#2a2f3a;--txt:#e7eaf0;
+    --muted:#9aa3b2;--accent:#5b9dff;--good:#3ecf8e;--warn:#f5b54a;--bad:#f06b6b;--chip:#252b36}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;line-height:1.6}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 20px 60px}
+  .back{display:inline-block;color:var(--accent);text-decoration:none;font-size:13px;margin-bottom:18px}
+  .back:hover{text-decoration:underline}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+  .tag{font-size:11px;padding:3px 9px;border-radius:11px}
+  .b-calc{background:#15324a;color:#7cc4ff}.b-conv{background:#13402c;color:#5be0a0}
+  .b-tool{background:#2e2350;color:#b69cff}.b-content{background:#3a2d12;color:#f5c970}
+  .b-kcontent{background:#3a1530;color:#ff8fc4}
+  .w1{background:#13402c;color:#5be0a0}.w2{background:#2a3344;color:#9fc1ff}.w3{background:#3a2238;color:#e89ad9}
+  h1{font-size:26px;margin:4px 0 6px}
+  .desc{color:#c7cdd8;font-size:15px;margin-bottom:18px}
+  .scorebar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:22px}
+  .sc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+  .sc .k{color:var(--muted);font-size:11px;margin-bottom:3px}
+  .sc .v{font-size:16px;font-weight:700}
+  .hi{color:var(--good)}.mid{color:var(--warn)}.lo{color:var(--bad)}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+  .box h2{font-size:15px;margin:0 0 10px;border-left:3px solid var(--accent);padding-left:9px}
+  .box p{margin:0;font-size:14px;color:#d4d9e2}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.two{grid-template-columns:1fr}.scorebar{grid-template-columns:repeat(3,1fr)}}
+  ul{margin:0;padding-left:18px;font-size:13.5px}
+  .pros li{color:#bfe9d4;margin:3px 0}.cons li{color:#f0c4c4;margin:3px 0}
+  .kw{display:flex;gap:7px;flex-wrap:wrap}
+  .kw span{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px 11px;font-size:12.5px;color:#c7cdd8}
+  .special{background:#16202c;border:1px dashed #2f4a63;border-radius:10px;padding:12px 14px;font-size:13.5px}
+  .srcrow{font-size:13px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .srcrow:last-child{border:none}
+  .srcrow a{color:var(--accent);font-weight:600}
+  .srcrow .info{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .nav{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+  .nav a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;
+    text-decoration:none;color:var(--txt);font-size:13px}
+  .nav a:hover{border-color:var(--accent)}
+  .nav .r{text-align:right}
+  .nav .mut{color:var(--muted);font-size:11px}
+  .miss{text-align:center;color:var(--muted);padding:60px 0}
+  .donebanner{background:#10261b;border:1px solid #1d5a3a;border-radius:10px;padding:10px 14px;margin:12px 0;font-size:13.5px;color:#bfe9d4}
+  .donebanner code{background:#0d1f16;color:#7ce0a8;padding:1px 6px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="miss">불러오는 중…</div></div>
+<script src="data.js"></script>
+<script>
+const SC={"최상":4,"상":3,"중":2,"하":1};
+function cls(col,v){
+  if(col==="comp")return SC[v]>=3?"lo":(SC[v]===2?"mid":"hi");
+  if(col==="risk")return v==="낮음"?"hi":(v==="중"?"mid":"lo");
+  return SC[v]>=3?"hi":(SC[v]===2?"mid":"lo");
+}
+const CATL={calc:["🧮 계산기","b-calc"],conv:["🔄 변환기","b-conv"],tool:["🛠 웹툴","b-tool"],content:["📝 콘텐츠","b-content"],kcontent:["🇰🇷 K-콘텐츠","b-kcontent"]};
+const WL={w1:"🟢 1차 웨이브",w2:"🔵 2차 웨이브",w3:"🟣 3차 웨이브"};
+const id=+(new URLSearchParams(location.search).get("id")||0);
+const d=window.IDEAS.find(x=>x.id===id);
+const app=document.getElementById("app");
+if(!d){app.innerHTML='<div class="miss">아이디어를 찾을 수 없습니다.<br><a class="back" href="index.html">← 목록으로</a></div>';}
+else{
+  const prev=window.IDEAS.find(x=>x.id===id-1),next=window.IDEAS.find(x=>x.id===id+1);
+  const srcs=(d.src||[]).map(k=>window.SOURCES[k]).filter(Boolean);
+  app.innerHTML=`
+   <a class="back" href="index.html">← 아이디어 목록으로</a>
+   <div class="tags">
+     <span class="tag ${CATL[d.cat][1]}">${CATL[d.cat][0]}</span>
+     <span class="tag ${d.w}">${WL[d.w]}</span>
+   </div>
+   <h1>#${d.id} ${d.t}</h1>
+   <div class="desc">${d.desc}</div>
+   ${d.done?`<div class="donebanner">✅ <b>구현됨</b> · 프로젝트 <code>${d.proj||'?'}</code> 에 구현 (같은 프로젝트끼리는 한 사이트에 통합)</div>`:''}
+   <div class="scorebar">
+     <div class="sc"><div class="k">유입</div><div class="v ${cls('traf',d.traf)}">${d.traf}</div></div>
+     <div class="sc"><div class="k">RPM</div><div class="v ${cls('rpm',d.rpm)}">${d.rpm}</div></div>
+     <div class="sc"><div class="k">경쟁</div><div class="v ${cls('comp',d.comp)}">${d.comp}</div></div>
+     <div class="sc"><div class="k">다국어</div><div class="v ${cls('ml',d.ml)}">${d.ml}</div></div>
+     <div class="sc"><div class="k">정책리스크</div><div class="v ${cls('risk',d.risk)}">${d.risk}</div></div>
+   </div>
+
+   <div class="box"><h2>📈 유입 / 시장성</h2><p>${d.inflow}</p></div>
+
+   <div class="two">
+     <div class="box"><h2>👍 장점</h2><ul class="pros">${d.pros.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+     <div class="box"><h2>👎 단점 / 리스크</h2><ul class="cons">${d.cons.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+   </div>
+
+   <div class="box"><h2>✨ 특화 포인트</h2><div class="special">${d.special}</div></div>
+
+   <div class="box"><h2>🌍 타겟 시장 코멘트 (PH·MX·ES·US)</h2><p>${d.mk}</p></div>
+
+   <div class="box"><h2>🔑 키워드 예시</h2><div class="kw">${d.kw.map(x=>`<span>${x}</span>`).join("")}</div></div>
+
+   <div class="box"><h2>🔎 근거 / 출처</h2>
+     ${srcs.length?srcs.map(s=>`<div class="srcrow"><a href="${s.url}" target="_blank">${s.name} ↗</a><div class="info">${s.info}</div></div>`).join(""):'<p class="info">일반 SEO/니치 리서치 기반(특정 단일 출처 없음).</p>'}
+   </div>
+
+   <div class="nav">
+     ${prev?`<a href="detail.html?id=${prev.id}"><div class="mut">← 이전</div>#${prev.id} ${prev.t}</a>`:`<a style="visibility:hidden"></a>`}
+     ${next?`<a class="r" href="detail.html?id=${next.id}"><div class="mut">다음 →</div>#${next.id} ${next.t}</a>`:`<a class="r" style="visibility:hidden"></a>`}
+   </div>`;
+  document.title=`#${d.id} ${d.t} · target_p`;
+}
+</script>
+</body>
+</html>
